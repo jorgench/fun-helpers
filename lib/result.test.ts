@@ -1,11 +1,11 @@
 import { describe, it, expect } from "vitest";
-import { ErrorResult, Result, result } from "./result";
+import { ErrorResult, Result } from "./result";
 
 describe("Result", () => {
   const descriptiveError: ErrorResult = { kind: "ValidationError" };
 
   describe("When result is OK", () => {
-    const successResult = result.OK(42);
+    const successResult = Result.Ok(42);
 
     it("should be OK", () => {
       expect(successResult.isOk()).toBeTruthy();
@@ -35,7 +35,7 @@ describe("Result", () => {
 
   describe("When result is an error", () => {
     const errorResult: Result<number, ErrorResult> =
-      result.Error(descriptiveError);
+      Result.Error(descriptiveError);
 
     it("should be an error", () => {
       expect(errorResult.isError()).toBeTruthy();

@@ -1,3 +1,3 @@
 export { exhaustiveMatchingGuard } from "./utilsTs";
-export { option, optionRun } from "./option";
-export { result } from "./result";
+export { Option } from "./option";
+export { Result } from "./result";

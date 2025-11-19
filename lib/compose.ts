@@ -39,4 +39,6 @@ const setThrow = (CustomError, errorConditionFn) => (y) => {
   }
   return y;
 };
+
+: (x:T) => B
 */

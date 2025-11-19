@@ -22,7 +22,7 @@ const Some = <T>(arg: T): Option<T> => ({
   getOrElse() {
     return arg;
   },
-  map: (fn) => option(fn(arg)),
+  map: (fn) => Option(fn(arg)),
   andThen(fn) {
     return fn(arg);
   },
@@ -65,7 +65,7 @@ const Nothing: Option<any> = {
   match: (conditions) => conditions.isNothing(),
 };
 
-export function option<T>(value: T | null | undefined): Option<T> {
+export function Option<T>(value: T | null | undefined): Option<T> {
   if (value !== null && value !== undefined && !Number.isNaN(value)) {
     return Some(value);
   }

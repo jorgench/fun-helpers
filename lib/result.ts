@@ -8,7 +8,7 @@ export interface Result<A, E extends ErrorResult> {
   value(): A | E;
   getOrElse(arg: A): A;
   getOrThrow(errorMessage: string): A;
-  match: <B>(math: {
+  match: <B>(match: {
     ifOk: (value: A) => B;
     ifError: (descriptiveError: E) => B;
   }) => B;

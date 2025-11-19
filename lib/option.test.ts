@@ -1,37 +1,37 @@
 import { describe, it, expect, vi } from "vitest";
-import { option, optionRun } from "./option";
+import { Option, optionRun } from "./option";
 
 describe("Option values", () => {
   describe("When option receive a", () => {
     it("non-null and non-undefined values should return Some", () => {
-      const result = option(42);
+      const result = Option(42);
       expect(result.isSome()).toBeTruthy();
       expect(result.isNothing()).toBeFalsy();
       expect(result.value()).toBe(42);
 
-      const result2 = option("new text");
+      const result2 = Option("new text");
       expect(result2.isSome()).toBeTruthy();
       expect(result2.isNothing()).toBeFalsy();
       expect(result2.value()).toBe("new text");
 
-      const result3 = option(false);
+      const result3 = Option(false);
       expect(result3.isSome()).toBeTruthy();
       expect(result3.isNothing()).toBeFalsy();
       expect(result3.value()).toBeFalsy();
 
-      const result4 = option(-1);
+      const result4 = Option(-1);
       expect(result4.isSome()).toBeTruthy();
       expect(result4.isNothing()).toBeFalsy();
       expect(result4.value()).toBe(-1);
     });
 
     it("falsy js values except null and undefined should return Some ", () => {
-      const result3 = option(false);
+      const result3 = Option(false);
       expect(result3.isSome()).toBeTruthy();
       expect(result3.isNothing()).toBeFalsy();
       expect(result3.value()).toBeFalsy();
 
-      const result4 = option(-1);
+      const result4 = Option(-1);
       expect(result4.isSome()).toBeTruthy();
       expect(result4.isNothing()).toBeFalsy();
       expect(result4.value()).toBe(-1);
@@ -39,32 +39,32 @@ describe("Option values", () => {
 
     it("objects should return Some", () => {
       const obj = { key: "value" };
-      const result = option(obj);
+      const result = Option(obj);
       expect(result.isSome()).toBeTruthy();
       expect(result.value()).toEqual(obj);
     });
 
     it("null value should return Nothing", () => {
-      const result = option(null);
+      const result = Option(null);
       expect(result.isNothing()).toBeTruthy();
       expect(result.isSome()).toBeFalsy();
     });
 
     it("undefined value should return Nothing", () => {
-      const result = option(undefined);
+      const result = Option(undefined);
       expect(result.isNothing()).toBeTruthy();
       expect(result.isSome()).toBeFalsy();
     });
 
     it("NaN should return Nothing", () => {
-      const result = option(NaN);
+      const result = Option(NaN);
       expect(result.isNothing()).toBeTruthy();
       expect(result.isSome()).toBeFalsy();
     });
   });
 
   describe("When option some value apply", () => {
-    const someValue = option(42);
+    const someValue = Option(42);
 
     it("getOrElse should return the value", () => {
       expect(someValue.getOrElse(10)).toBe(42);
@@ -76,7 +76,7 @@ describe("Option values", () => {
     });
 
     it("andThen should apply the function returning another Option", () => {
-      const result = someValue.andThen((x) => option(x + 1));
+      const result = someValue.andThen((x) => Option(x + 1));
       expect(result.isSome()).toBeTruthy();
       expect(result.value()).toBe(43);
     });
@@ -114,9 +114,9 @@ describe("Option values", () => {
   });
 
   describe("When option nothing value apply", () => {
-    const emptyValue = option<number>(null);
+    const emptyValue = Option<number>(null);
     const callbacks = {
-      cb1: (x: number) => option(x + 1),
+      cb1: (x: number) => Option(x + 1),
       cb2: (x: number) => x + 1,
     };
 
@@ -171,14 +171,14 @@ describe("Option values", () => {
 
 describe("optionRun function", () => {
   it("should apply the function to Some and return a new Option", () => {
-    const someValue = option(42);
+    const someValue = Option(42);
     const result = optionRun(someValue, (x) => x + 1);
     expect(result.kind).toBe("Some");
     expect(result.value()).toBe(43);
   });
 
   it("should return Nothing if applied to Nothing", () => {
-    const result = optionRun(option<number>(null), (x) => x + 1);
+    const result = optionRun(Option<number>(null), (x) => x + 1);
     expect(result.kind).toBe("Nothing");
   });
 });

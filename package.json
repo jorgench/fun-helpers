@@ -1,17 +1,30 @@
 {
-  "name": "fun-helpers",
+  "name": "funchub",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "files": [
     "dist"
   ],
-  "main": "./dist/YOUR_LIBRARY_NAME.umd.js",
-  "module": "./dist/YOUR_LIBRARY_NAME.es.js",
+  "main": "./dist/main.csj.js",
+  "module": "./dist/main.es.js",
+  "types": "./dist/main.d.ts",
   "exports": {
     ".": {
-      "import": "./dist/YOUR_LIBRARY_NAME.es.js",
-      "require": "./dist/YOUR_LIBRARY_NAME.umd.js"
+      "import": "./dist/main.es.js",
+      "require": "./dist/main.cjs.js",
+      "types": "./dist/main.d.ts"
+    },
+    "./package.json": "./package.json",
+    "./option": {
+      "import": "./dist/option/option.es.js",
+      "require": "./dist/option/option.cjs.js",
+      "types": "./dist/option/option.d.ts"
+    },
+    "./result": {
+      "import": "./dist/result/result.es.js",
+      "require": "./dist/result/result.cjs.js",
+      "types": "./dist/result/result.d.ts"
     }
   },
   "scripts": {

@@ -12,43 +12,44 @@ export interface Option<A> {
   match: <B>(arg0: { isSome: (value: A) => B; isNothing: () => B }) => B;
 }
 
-const Some = <T>(arg: T): Option<T> => ({
-  kind: "Some",
-  isSome: () => true,
-  isNothing: () => false,
-  value() {
-    return arg;
-  },
-  getOrElse() {
-    return arg;
-  },
-  map: (fn) => Option(fn(arg)),
-  andThen(fn) {
-    return fn(arg);
-  },
-  mapOr(fn, def) {
-    try {
+const Some = <T>(arg: T) =>
+  ({
+    kind: "Some",
+    isSome: () => true,
+    isNothing: () => false,
+    value() {
+      return arg;
+    },
+    getOrElse() {
+      return arg;
+    },
+    map: (fn) => Option(fn(arg)),
+    andThen(fn) {
       return fn(arg);
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    } catch (e) {
-      return def;
-    }
-  },
-  mapOrElse(defFn, fn) {
-    try {
-      return fn(arg);
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    } catch (e) {
-      return defFn();
-    }
-  },
-  filter(filterFn) {
-    return filterFn(arg) ? this : Nothing;
-  },
-  match(conditions) {
-    return conditions.isSome(arg);
-  },
-});
+    },
+    mapOr(fn, def) {
+      try {
+        return fn(arg);
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      } catch (e) {
+        return def;
+      }
+    },
+    mapOrElse(defFn, fn) {
+      try {
+        return fn(arg);
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      } catch (e) {
+        return defFn();
+      }
+    },
+    filter(filterFn) {
+      return filterFn(arg) ? this : Nothing;
+    },
+    match(conditions) {
+      return conditions.isSome(arg);
+    },
+  } satisfies Option<T>);
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const Nothing: Option<any> = {
@@ -67,9 +68,9 @@ const Nothing: Option<any> = {
 
 export function Option<T>(value: T | null | undefined): Option<T> {
   if (value !== null && value !== undefined && !Number.isNaN(value)) {
-    return Some(value);
+    return Object.freeze(Some(value));
   }
-  return Nothing;
+  return Object.freeze(Nothing);
 }
 
 export function optionRun<T, Y>(

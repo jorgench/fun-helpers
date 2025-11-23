@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 [ "$HUSKY" = "2" ] && set -x
 n=$(basename "$0")
-s=$(dirname "$(dirname "$0")")/_/$n
+s=$(dirname "$(dirname "$0")")/$n
 
 [ ! -f "$s" ] && exit 0
 
